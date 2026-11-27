@@ -1,0 +1,30 @@
+{
+  "name": "salesforce-login-playwright",
+  "version": "1.0.0",
+  "description": "Salesforce login automation - Playwright + TypeScript + Allure",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:valid": "playwright test tests/validLogin.spec.ts --headed",
+    "test:invalid": "playwright test tests/invalidLogin.spec.ts --headed",
+    "typecheck": "tsc --noEmit",
+    "allure:generate": "allure generate allure-results -o allure-report",
+    "allure:open": "allure open allure-report",
+    "allure:serve": "allure serve allure-results",
+    "test:headless": "cross-env HEADLESS=true playwright test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "allure": "^3.33.0",
+    "allure-playwright": "^3.14.0",
+    "cross-env": "^10.1.0",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.0.2"
+  }
+}

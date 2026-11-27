@@ -1,0 +1,23 @@
+# Secrets
+.env
+.env.*
+.env1
+Github token.txt
+
+# Node / Playwright
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+
+# Allure
+allure-results/
+allure-report/
+.allure/
+
+# Maven / Java
+target/
+
+# OS / editor
+.DS_Store
+Thumbs.db

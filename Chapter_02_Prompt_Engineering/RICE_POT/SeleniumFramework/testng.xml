@@ -1,0 +1,13 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Salesforce Login Suite" verbose="1" configfailurepolicy="continue">
+    <test name="Salesforce Valid Login">
+        <classes>
+            <class name="com.salesforce.automation.tests.ValidLoginTest"/>
+        </classes>
+    </test>
+    <test name="Salesforce Invalid Login">
+        <classes>
+            <class name="com.salesforce.automation.tests.InvalidLoginTest"/>
+        </classes>
+    </test>
+</suite>
