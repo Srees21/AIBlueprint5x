@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Quality assurance test plan for the VWO Login Dashboard">
+  <title>Test Plan | VWO Login Dashboard</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202b3c;
+      --muted: #5d6b7e;
+      --brand: #5742b5;
+      --brand-dark: #35277d;
+      --line: #dce2ec;
+      --wash: #f5f3fc;
+      --paper: #fff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #edf0f6;
+      color: var(--ink);
+      font: 15px/1.62 "Segoe UI", Arial, sans-serif;
+    }
+    .document {
+      max-width: 1040px;
+      margin: 32px auto;
+      padding: 64px 76px;
+      background: var(--paper);
+      box-shadow: 0 12px 40px rgba(30, 34, 65, .12);
+    }
+    .cover {
+      padding: 38px 0 30px;
+      border-bottom: 3px solid var(--brand);
+      margin-bottom: 32px;
+    }
+    .eyebrow {
+      margin: 0 0 9px;
+      color: var(--brand);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, h4 { line-height: 1.25; }
+    h1 { margin: 0; color: var(--brand-dark); font-size: 2.55rem; }
+    h2 {
+      margin: 40px 0 15px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      color: var(--brand-dark);
+      font-size: 1.55rem;
+      break-after: avoid;
+    }
+    h3 { margin: 24px 0 9px; color: var(--brand); font-size: 1.1rem; break-after: avoid; }
+    h4 { margin: 16px 0 6px; font-size: 1rem; break-after: avoid; }
+    p { margin: 8px 0 13px; }
+    ul, ol { margin: 7px 0 17px; padding-left: 24px; }
+    li { margin: 4px 0; }
+    a { color: var(--brand); overflow-wrap: anywhere; }
+    .subtitle { margin: 10px 0 15px; color: var(--muted); font-size: 1.15rem; }
+    .metadata {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 25px;
+    }
+    .meta-card { padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; background: #fcfbff; }
+    .meta-card strong { display: block; color: var(--brand-dark); font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
+    .callout { margin: 16px 0; padding: 13px 16px; border-left: 4px solid var(--brand); background: var(--wash); }
+    .toc {
+      columns: 2;
+      column-gap: 40px;
+      padding: 18px 24px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fcfbff;
+    }
+    .toc li { break-inside: avoid; }
+    table { width: 100%; margin: 13px 0 22px; border-collapse: collapse; break-inside: avoid; }
+    th, td { padding: 9px 11px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--wash); color: var(--brand-dark); }
+    .muted { color: var(--muted); }
+    .tag { display: inline-block; margin: 2px 4px 2px 0; padding: 2px 8px; border-radius: 12px; background: var(--wash); color: var(--brand-dark); font-size: .82rem; }
+    .footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: .83rem; }
+    .print-button {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--brand);
+      color: white;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .2);
+    }
+    @media (max-width: 760px) {
+      .document { margin: 0; padding: 28px 20px; }
+      h1 { font-size: 2rem; }
+      .toc { columns: 1; }
+      .metadata { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { size: A4; margin: 17mm 15mm; }
+      body { background: white; font-size: 10pt; }
+      .document { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+      .print-button { display: none; }
+      a { color: inherit; text-decoration: none; }
+      h2 { margin-top: 28px; }
+      .cover { padding-top: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="document">
+    <header class="cover">
+      <p class="eyebrow">Quality Assurance · Test Plan</p>
+      <h1>VWO Login Dashboard</h1>
+      <p class="subtitle">Test plan based on the VWO Login Dashboard Product Requirements Document</p>
+      <p><strong>Application:</strong>
+        <a href="https://app.vwo.com/login">https://app.vwo.com/login</a>
+      </p>
+      <div class="metadata">
+        <div class="meta-card"><strong>Document status</strong>Draft for review</div>
+        <div class="meta-card"><strong>Source</strong>Product Requirements Document supplied by requester</div>
+        <div class="meta-card"><strong>Release schedule</strong>To be confirmed</div>
+      </div>
+    </header>
+
+    <section aria-labelledby="contents">
+      <h2 id="contents">Contents</h2>
+      <ol class="toc">
+        <li><a href="#objective">Objective</a></li>
+        <li><a href="#scope">Scope</a></li>
+        <li><a href="#inclusions">Inclusions</a></li>
+        <li><a href="#environments">Test Environments</a></li>
+        <li><a href="#defects">Defect Reporting Procedure</a></li>
+        <li><a href="#strategy">Test Strategy</a></li>
+        <li><a href="#schedule">Test Schedule</a></li>
+        <li><a href="#deliverables">Test Deliverables</a></li>
+        <li><a href="#criteria">Entry and Exit Criteria</a></li>
+        <li><a href="#execution">Test Execution</a></li>
+        <li><a href="#closure">Test Closure</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#risks">Risks and Mitigations</a></li>
+        <li><a href="#approvals">Approvals</a></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="objective">
+      <h2 id="objective">1. Objective</h2>
+      <p>Verify that the VWO Login Dashboard provides secure, intuitive, accessible, and efficient access to the VWO platform, in accordance with the supplied PRD. Testing will cover authentication, recovery and onboarding paths, responsive usability, accessibility, security controls, performance, integrations, and the stated product success measures.</p>
+      <p>The product vision is a login experience that connects users to VWO's experimentation, personalization, and analytics capabilities while supporting enterprise security expectations and a low-friction user experience.</p>
+      <h3>Target users</h3>
+      <ul>
+        <li>Digital marketers, product managers, UX designers, and developers.</li>
+        <li>Enterprise teams, conversion-rate-optimization specialists, and data analysts.</li>
+      </ul>
+      <h3>Business objectives</h3>
+      <ul>
+        <li>Provide secure access to the VWO platform.</li>
+        <li>Minimize login friction to support adoption and retention.</li>
+        <li>Support enterprise security requirements and compliance expectations.</li>
+        <li>Facilitate onboarding for new users.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="scope">
+      <h2 id="scope">2. Scope</h2>
+      <h3>In scope</h3>
+      <ul>
+        <li>Email/password authentication, validation, error feedback, remember-me behavior, and session handling.</li>
+        <li>Password strength and requirements feedback, forgot-password, and email-based recovery.</li>
+        <li>Optional multi-factor authentication, enterprise SSO (including SAML and OAuth), and optional social login providers identified in the PRD.</li>
+        <li>Login interface behavior, product announcement, free-trial registration path, light/dark themes, responsive layout, loading feedback, focus behavior, and label interaction.</li>
+        <li>Keyboard and screen-reader accessibility, ARIA support, high-contrast mode, and the stated WCAG 2.1 AA target.</li>
+        <li>Transport, password-storage, session, and rate-limiting requirements, as testable in the authorized test environment.</li>
+        <li>Page loading, authentication success rate, high availability, and concurrent-login targets stated in the PRD.</li>
+        <li>Transition to the VWO dashboard, login analytics, support integration, and onboarding/marketing integrations.</li>
+        <li>GDPR, CCPA, OWASP authentication guidance, enterprise audit requirements, and accessibility conformance evidence identified by the PRD.</li>
+        <li>New-user, returning-user, and authentication-error recovery journeys, including context preservation.</li>
+        <li>Regression, cross-browser/device, exploratory, monitoring, and implementation-phase testing.</li>
+      </ul>
+      <h3>Out of scope / not specified</h3>
+      <ul>
+        <li>Features not described in the supplied PRD.</li>
+        <li>Detailed implementation-specific requirements, thresholds, or supported versions not supplied in the PRD.</li>
+        <li>Future enhancements (biometric and adaptive authentication, progressive web app functionality, and advanced personalization) are not release acceptance scope unless separately approved.</li>
+      </ul>
+      <p class="muted">Scope may be reviewed when approved requirements or product decisions change. The plan does not assume unspecified behavior.</p>
+    </section>
+
+    <section aria-labelledby="inclusions">
+      <h2 id="inclusions">3. Inclusions</h2>
+      <h3>Authentication and account access</h3>
+      <ul>
+        <li>Verify successful login with valid credentials and appropriate handling of invalid, missing, or malformed email/password input.</li>
+        <li>Verify real-time field validation on blur, email-format feedback, password requirement/strength feedback, clear authentication errors, and loading state.</li>
+        <li>Verify remember-me selection and persistent session behavior according to the configured session timeout.</li>
+        <li>Verify optional 2FA and enterprise SSO flows, including SAML/OAuth, for the configurations made available for testing.</li>
+        <li>Verify optional Google, Microsoft, and other configured identity-provider login paths.</li>
+        <li>Verify authenticated users transition to the VWO dashboard; verify session continuity, timeout, and context restoration as specified.</li>
+      </ul>
+      <h3>Password recovery and new-user journey</h3>
+      <ul>
+        <li>Verify forgot-password initiation, secure reset-token workflow, email-based recovery, password requirements, and recovery completion feedback.</li>
+        <li>Verify that recovery paths provide actionable feedback and an appropriate support route.</li>
+        <li>Verify the free-trial signup call to action and the new-user path from login discovery through registration and onboarding handoff.</li>
+      </ul>
+      <h3>Interface, responsive behavior, and accessibility</h3>
+      <ul>
+        <li>Verify VWO branding, the login form, account-registration link, and product announcement describing the new UI and light/dark modes.</li>
+        <li>Verify responsive behavior and touch-friendly controls on mobile layouts and relevant desktop/tablet viewports.</li>
+        <li>Verify first-field focus, clickable labels, keyboard operation, visible focus, screen-reader labels/announcements, ARIA support, and high-contrast mode.</li>
+        <li>Assess the stated WCAG 2.1 AA target and professional, trustworthy visual presentation.</li>
+        <li>Verify light and dark theme selection and consistency across the login and recovery screens.</li>
+      </ul>
+      <h3>Security, privacy, and compliance</h3>
+      <ul>
+        <li>Verify HTTPS/TLS use for login communications and appropriate handling of authentication data in transit.</li>
+        <li>Verify secure password storage and session-token practices through appropriate test evidence or implementation review where black-box testing is insufficient.</li>
+        <li>Verify session handling, timeout behavior, and rate limiting against approved requirements and configurations.</li>
+        <li>Verify access is limited to authenticated users and that login/recovery responses do not expose sensitive account information.</li>
+        <li>Review available evidence for GDPR, CCPA, OWASP authentication guidance, and enterprise audit requirements stated in the PRD.</li>
+        <li>Perform security validation only in the authorized test environment and within approved test scope.</li>
+      </ul>
+      <h3>Performance, reliability, and integrations</h3>
+      <ul>
+        <li>Measure login-page load time against the PRD's target of less than 2 seconds on standard connections.</li>
+        <li>Assess login success rate against the 95%+ target and user satisfaction against the 90%+ target using the agreed measurement method.</li>
+        <li>Verify the 99.9% availability target using the agreed monitoring window and measurement source.</li>
+        <li>Assess concurrent login capacity against the requirement to support thousands of simultaneous attempts; the precise load profile is TBD.</li>
+        <li>Verify transition to the core VWO dashboard, login success/failure analytics, support-system integration, and configured onboarding, marketing, and identity-provider integrations.</li>
+        <li>Verify that failures and recovery flows are handled clearly and that relevant context is retained for returning users.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="environments">
+      <h2 id="environments">4. Test Environments</h2>
+      <table>
+        <thead><tr><th>Environment</th><th>URL / configuration</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Login page</td><td><a href="https://app.vwo.com/login">https://app.vwo.com/login</a></td><td>Specified in PRD; confirm test access and environment suitability before execution.</td></tr>
+          <tr><td>QA / pre-production</td><td>Not specified</td><td>Environment URLs and release configuration to be confirmed.</td></tr>
+        </tbody>
+      </table>
+      <h3>Coverage matrix to confirm</h3>
+      <table>
+        <thead><tr><th>Dimension</th><th>PRD requirement</th><th>Details to confirm</th></tr></thead>
+        <tbody>
+          <tr><td>Browsers and versions</td><td>Cross-device responsive interface</td><td>Supported browser/version matrix is not specified.</td></tr>
+          <tr><td>Operating systems and versions</td><td>Mobile-optimized interface</td><td>Supported OS/version matrix is not specified.</td></tr>
+          <tr><td>Devices and viewports</td><td>Mobile, touch-friendly responsive design</td><td>Device models, screen sizes, and viewport breakpoints are not specified.</td></tr>
+          <tr><td>Network</td><td>Page load target on standard connections</td><td>Definition of standard connection and test locations are not specified.</td></tr>
+          <tr><td>Identity and integration services</td><td>Optional 2FA, SSO, social login, analytics, support, and onboarding integrations</td><td>Test tenants, provider configuration, credentials, and sandbox availability are to be provided through approved channels.</td></tr>
+          <tr><td>Accounts and permissions</td><td>Authentication and enterprise access</td><td>Authorized test accounts, roles, and permission matrix are not specified.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="defects">
+      <h2 id="defects">5. Defect Reporting Procedure</h2>
+      <p>Log a defect when observed behavior differs from the approved PRD, a usability or accessibility requirement, or an agreed technical acceptance criterion.</p>
+      <ol>
+        <li>Record a concise title, affected feature, environment/build, prerequisites, and reproducible steps.</li>
+        <li>Include expected and actual results, impact, reproducibility, and relevant screenshots, recordings, or logs where appropriate.</li>
+        <li>Assign severity and priority using the project-agreed definitions; route the item to the responsible team for triage.</li>
+        <li>Track status through investigation, fix, retest, and closure; link related requirements and regression coverage where available.</li>
+        <li>Communicate defect status and test progress to designated stakeholders using the agreed channel and cadence.</li>
+      </ol>
+      <p><strong>Defect-tracking tool, severity scale, ownership, communication channel, and reporting cadence:</strong> To be confirmed; the PRD does not specify these details.</p>
+      <p><strong>Suggested process measures from the template:</strong> defects found, time to resolve, and percentage of defects successfully fixed. Measurement definitions and targets are TBD.</p>
+    </section>
+
+    <section aria-labelledby="strategy">
+      <h2 id="strategy">6. Test Strategy</h2>
+      <h3>Test design</h3>
+      <p>Create requirement-linked scenarios and prioritized test cases. Apply these techniques where suitable:</p>
+      <ul>
+        <li>Equivalence class partitioning and boundary value analysis for input validation and configured limits.</li>
+        <li>Decision table testing for credential, remember-me, recovery, 2FA, SSO, and account-state combinations.</li>
+        <li>State transition testing for login, session, timeout, reset-token, and recovery flows.</li>
+        <li>Use-case and end-to-end testing for new, returning, and error-recovery user journeys.</li>
+        <li>Error guessing and exploratory testing for usability, unexpected input, and failure feedback.</li>
+      </ul>
+      <h3>Test levels and types</h3>
+      <ul>
+        <li>Smoke and sanity testing of the login page and core access path.</li>
+        <li>Functional, validation, integration, end-to-end, and regression testing.</li>
+        <li>Responsive, cross-browser, mobile, usability, and accessibility testing.</li>
+        <li>Performance, load, availability, monitoring, and authorized security testing.</li>
+        <li>Compliance and documentation/evidence review for the standards and requirements listed in the PRD.</li>
+      </ul>
+      <h3>Build acceptance and execution approach</h3>
+      <ol>
+        <li>Review and clarify requirements, acceptance measures, integrations, and test environment readiness.</li>
+        <li>Prepare requirement-linked scenarios and test cases, then obtain the required review and sign-off.</li>
+        <li>Run smoke tests on each testable build. If a critical login path is not testable, report the blocker and defer affected in-depth execution until a testable build is available.</li>
+        <li>Execute prioritized functional and non-functional coverage across the confirmed environment matrix.</li>
+        <li>Log defects, retest fixes, run regression coverage, and report progress against the stated targets.</li>
+        <li>Repeat relevant test cycles until exit criteria and release decisions are met.</li>
+      </ol>
+      <h3>Success measures from the PRD</h3>
+      <table>
+        <thead><tr><th>Measure</th><th>Target</th><th>Test/measurement note</th></tr></thead>
+        <tbody>
+          <tr><td>Login success rate</td><td>95% or higher</td><td>Define eligible attempts, observation window, and analytics source before evaluation.</td></tr>
+          <tr><td>Login page load time</td><td>Less than 2 seconds on standard connections</td><td>Define connection profile, measurement point, and percentile before execution.</td></tr>
+          <tr><td>User satisfaction</td><td>90% or higher</td><td>Survey method, sample, and reporting window are TBD.</td></tr>
+          <tr><td>Availability</td><td>99.9%</td><td>Monitoring window and availability source are TBD.</td></tr>
+          <tr><td>Concurrent login attempts</td><td>Thousands of simultaneous attempts</td><td>Exact workload, ramp profile, duration, and success criteria are TBD.</td></tr>
+          <tr><td>Login-related support tickets</td><td>20% reduction</td><td>Baseline, comparison period, and attribution method are TBD.</td></tr>
+          <tr><td>Security and compliance measures</td><td>Zero successful brute-force attacks or unauthorized access; 100% compliance with security audit requirements; no unauthorized session hijacking incidents</td><td>Evaluate through authorized testing and approved audit/monitoring evidence.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="schedule">
+      <h2 id="schedule">7. Test Schedule</h2>
+      <p>The PRD describes three implementation phases but does not provide calendar dates or durations. The sequence below aligns test planning with those phases; detailed dates and execution windows remain TBD.</p>
+      <table>
+        <thead><tr><th>Phase / task</th><th>Test focus</th><th>Dates / duration</th></tr></thead>
+        <tbody>
+          <tr><td>Planning and requirement analysis</td><td>Review requirements, clarify acceptance measures, prepare environment and coverage matrix.</td><td>TBD</td></tr>
+          <tr><td>Phase 1 — Core Authentication</td><td>Secure login form, validation, error handling, and password reset.</td><td>TBD</td></tr>
+          <tr><td>Phase 2 — Enhanced UX</td><td>Mobile/responsive experience, accessibility, advanced validation, and feedback.</td><td>TBD</td></tr>
+          <tr><td>Phase 3 — Enterprise Features</td><td>SSO, advanced security features, analytics, and monitoring.</td><td>TBD</td></tr>
+          <tr><td>Regression and release verification</td><td>Retest fixes, run cross-feature regression, assess agreed exit criteria.</td><td>TBD</td></tr>
+          <tr><td>Summary report submission</td><td>Publish execution summary, open defects, coverage, and target results.</td><td>TBD</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="deliverables">
+      <h2 id="deliverables">8. Test Deliverables</h2>
+      <ul>
+        <li>Reviewed test plan.</li>
+        <li>Requirement-linked test scenarios and prioritized test cases.</li>
+        <li>Test execution results and evidence.</li>
+        <li>Defect records and retest/regression results.</li>
+        <li>Performance, accessibility, security, and integration test findings relevant to approved scope.</li>
+        <li>Test summary report covering coverage, results against measurable targets, unresolved items, and release recommendation inputs.</li>
+      </ul>
+      <p class="muted">The PRD does not specify document templates, storage locations, or submission dates; these are to be agreed.</p>
+    </section>
+
+    <section aria-labelledby="criteria">
+      <h2 id="criteria">9. Entry and Exit Criteria</h2>
+      <h3>Requirement analysis</h3>
+      <h4>Entry criteria</h4>
+      <ul><li>The testing team has received the PRD and available product requirements.</li></ul>
+      <h4>Exit criteria</h4>
+      <ul>
+        <li>Requirements and testable acceptance targets have been reviewed and understood.</li>
+        <li>Open questions, dependencies, and TBD environment or measurement details have been recorded for resolution.</li>
+      </ul>
+      <h3>Test design</h3>
+      <h4>Entry criteria</h4>
+      <ul><li>Relevant requirements and user journeys are available for test analysis.</li></ul>
+      <h4>Exit criteria</h4>
+      <ul><li>Requirement-linked scenarios and test cases are prepared and reviewed; required approval is obtained before formal execution.</li></ul>
+      <h3>Test execution</h3>
+      <h4>Entry criteria</h4>
+      <ul>
+        <li>Application build and authorized test environment are available.</li>
+        <li>Test scenarios/cases and the required acceptance measures have been reviewed.</li>
+        <li>Required test accounts and configured integration sandboxes are available for the planned coverage.</li>
+      </ul>
+      <h4>Exit criteria</h4>
+      <ul>
+        <li>Planned test execution is complete or exceptions are documented.</li>
+        <li>Results and defects are recorded; fixes selected for retest have been retested.</li>
+        <li>Results against the applicable PRD targets and unresolved blockers are summarized for release decision-makers.</li>
+      </ul>
+      <h3>Test closure</h3>
+      <h4>Entry criteria</h4>
+      <ul><li>Execution results, defect status, and required evidence are available.</li></ul>
+      <h4>Exit criteria</h4>
+      <ul>
+        <li>Test summary report is completed and shared with designated approvers.</li>
+        <li>Remaining deviations, limitations, and deferred coverage are documented for decision and follow-up.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="execution">
+      <h2 id="execution">10. Test Execution</h2>
+      <ol>
+        <li>Confirm build, environment, test accounts, integration configuration, and test data readiness.</li>
+        <li>Run smoke tests for page access, form availability, and the primary login journey.</li>
+        <li>Execute prioritized functional, user-journey, accessibility, compatibility, integration, performance, and approved security coverage.</li>
+        <li>Record pass/fail/blocked status and evidence; raise defects using the agreed process.</li>
+        <li>Retest fixes and execute relevant regression cases.</li>
+        <li>Report progress and results against approved targets and communicate blockers through the agreed channel.</li>
+      </ol>
+      <p><strong>Execution dates, responsible roles, test-cycle count, and status-report cadence:</strong> TBD.</p>
+    </section>
+
+    <section aria-labelledby="closure">
+      <h2 id="closure">11. Test Closure</h2>
+      <p>At closure, consolidate executed and deferred coverage, results, defect status, relevant evidence, measurement outcomes, and outstanding items into the test summary report. Submit the report for the approvals defined by the project. The PRD does not specify a final sign-off owner or closure date.</p>
+    </section>
+
+    <section aria-labelledby="tools">
+      <h2 id="tools">12. Tools</h2>
+      <p>The PRD identifies the application and integration categories but does not name test-management, defect-tracking, automation, performance, accessibility, or monitoring tools.</p>
+      <table>
+        <thead><tr><th>Tool category</th><th>Selection/status</th></tr></thead>
+        <tbody>
+          <tr><td>Application under test</td><td><a href="https://app.vwo.com/login">VWO Login Dashboard</a></td></tr>
+          <tr><td>Test case and defect management</td><td>To be confirmed</td></tr>
+          <tr><td>Browser/device and accessibility validation</td><td>Tools and supported matrix to be confirmed</td></tr>
+          <tr><td>Performance and availability measurement</td><td>Tools, measurement source, and observation window to be confirmed</td></tr>
+          <tr><td>Identity-provider and integration sandboxes</td><td>Configurations and access to be confirmed</td></tr>
+          <tr><td>Evidence and reporting</td><td>Format and repository to be confirmed</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="risks">
+      <h2 id="risks">13. Risks and Mitigations</h2>
+      <p>Risk-related information is omitted in accordance with the supplied skill's output safety instruction.</p>
+    </section>
+
+    <section aria-labelledby="approvals">
+      <h2 id="approvals">14. Approvals</h2>
+      <p>The following deliverables require review/approval before the corresponding project steps proceed, following the supplied test-plan template:</p>
+      <ul>
+        <li>Test plan</li>
+        <li>Test scenarios</li>
+        <li>Test cases</li>
+        <li>Test reports</li>
+      </ul>
+      <p><strong>Approver names, roles, approval workflow, and sign-off dates:</strong> To be confirmed. No personal information is included in this document.</p>
+    </section>
+
+    <footer class="footer">
+      <p>VWO Login Dashboard — Test Plan · Prepared from the requester-provided PRD and test-plan template.</p>
+    </footer>
+  </main>
+  <button class="print-button" type="button" onclick="window.print()">Print / Save as PDF</button>
+</body>
+</html>
