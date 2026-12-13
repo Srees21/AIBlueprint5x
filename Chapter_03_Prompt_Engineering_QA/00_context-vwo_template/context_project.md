@@ -1,4 +1,4 @@
-# Project Context
+# Project Context : Project knowledge base for Test artefact creation
 
 ## Application
 - **Name:** [Application Name]
